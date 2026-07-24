@@ -244,6 +244,48 @@ tr.me:hover td{background:rgba(224,168,63,.16)}
 @keyframes conflictpulse{0%{box-shadow:0 0 0 0 rgba(232,112,94,.45)}100%{box-shadow:0 0 0 12px rgba(232,112,94,0)}}
 .fin.conflict{animation:conflictpulse 1.1s ease-out 2}
 @media(prefers-reduced-motion:reduce){.fin.conflict{animation:none}}
+
+/* ---------- launch screen ----------
+   Holds the mark for about two and a half seconds, then dissolves over another one and a
+   quarter rather than cutting. The overlay is the same colour as the page beneath it, so
+   as its opacity drops the desk does not "appear" — it surfaces through, which is why the
+   icon also drifts up and swells very slightly on the way out. That combination reads as
+   receding into the page instead of being switched off.
+
+   Two rules still hold, and they matter more now that it lasts longer. It must never trap
+   you: pointer-events are off from the first frame and the fade is a CSS animation ending
+   in visibility:hidden, so it clears itself even if the script never runs. And it must
+   never make you wait: any tap, click or keypress dismisses it at once. A splash you
+   cannot skip is an insult to somebody opening the same tool for the fortieth time. */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px;background:var(--paper);
+  pointer-events:none;animation:splashout 1.25s cubic-bezier(.4,0,.6,1) 2450ms forwards}
+#splash.go{animation:splashout .45s ease-in forwards}
+#splash svg{width:112px;height:112px;border-radius:26px;
+  box-shadow:0 22px 60px rgba(0,0,0,.55);
+  animation:splashin .72s cubic-bezier(.22,1,.36,1),
+            splashlift 1.25s cubic-bezier(.4,0,.6,1) 2450ms forwards}
+#splash .sname{font-family:var(--f-head);font-weight:800;font-size:15px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-2);
+  animation:splashin .72s cubic-bezier(.22,1,.36,1) 130ms both,
+            splashlift 1.25s cubic-bezier(.4,0,.6,1) 2450ms forwards}
+#splash .ssub{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);
+  margin-top:-12px;
+  animation:splashin .72s cubic-bezier(.22,1,.36,1) 240ms both,
+            splashlift 1.25s cubic-bezier(.4,0,.6,1) 2450ms forwards}
+/* a slow breath while it waits, so the pause reads as deliberate rather than stuck */
+#splash svg{will-change:transform,opacity}
+@keyframes splashin{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes splashlift{to{opacity:0;transform:translateY(-14px) scale(1.06)}}
+@keyframes splashout{0%{opacity:1}70%{opacity:.25}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  #splash{animation:splashout .01s linear 1600ms forwards}
+  #splash svg,#splash .sname,#splash .ssub{animation:none}
+}
+/* the mark in the header, so the app is identifiable at a glance while you work */
+.brandwrap{display:flex;align-items:center;gap:11px}
+.brandwrap svg{width:34px;height:34px;border-radius:9px;flex:none}
+@media(max-width:520px){.brandwrap svg{width:28px;height:28px}}
 /* ---------- narrow screens ----------
    Kenya is a phone-first market and this desk was laid out for a laptop. Two things break
    on a 380px screen: the entry forms sit in two, three and four-column grids, and the
@@ -503,10 +545,16 @@ nav.rail{display:none} nav.rail.on{display:block}
 }
 </style>
 
+<div id="splash" role="presentation">
+  <svg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><rect width='512' height='512' rx='114' fill='#060c0a'/><g stroke-linecap='round'><line x1='130' y1='264' x2='130' y2='410' stroke='#e8544a' stroke-width='26'/><rect x='94' y='296' width='72' height='86' rx='12' fill='#e8544a'/><line x1='256' y1='182' x2='256' y2='330' stroke='#2ec4a0' stroke-width='26'/><rect x='220' y='212' width='72' height='92' rx='12' fill='#2ec4a0'/><line x1='382' y1='92' x2='382' y2='252' stroke='#2ec4a0' stroke-width='26'/><rect x='346' y='120' width='72' height='106' rx='12' fill='#2ec4a0'/></g></svg>
+  <div class="sname">NSE Counter research</div>
+  <div class="ssub">Nairobi Securities Exchange</div>
+</div>
+
 <a href="#s-counter" class="skip">Skip to the desk</a>
 <header class="board">
   <div class="board-in">
-    <div class="brand">NSE Counter research<small>Nairobi Securities Exchange · research ledger</small></div>
+    <div class="brandwrap"><svg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><rect width='512' height='512' rx='114' fill='#060c0a'/><g stroke-linecap='round'><line x1='130' y1='264' x2='130' y2='410' stroke='#e8544a' stroke-width='26'/><rect x='94' y='296' width='72' height='86' rx='12' fill='#e8544a'/><line x1='256' y1='182' x2='256' y2='330' stroke='#2ec4a0' stroke-width='26'/><rect x='220' y='212' width='72' height='92' rx='12' fill='#2ec4a0'/><line x1='382' y1='92' x2='382' y2='252' stroke='#2ec4a0' stroke-width='26'/><rect x='346' y='120' width='72' height='106' rx='12' fill='#2ec4a0'/></g></svg><div class="brand">NSE Counter research<small>Nairobi Securities Exchange · research ledger</small></div></div>
     <div class="board-spacer"></div>
     <div class="chip" id="saveChip"><span class="dot"></span><b id="saveTxt">Unsaved</b></div>
     <div class="chip click" id="aiChip" onclick="document.getElementById('s-ai').scrollIntoView()"><span class="dot" id="aiDot"></span>AI <b id="aiTxt">off</b></div>
@@ -5168,6 +5216,21 @@ setRate(0); onProv(); stats();
 document.querySelectorAll('main section').forEach(x=>{ if(x.id!=='s-counter') x.classList.add('closed'); });
 setView('dash');
 watchTables(); labelCells();
+/* remove the launch screen from the document once the desk is up. The CSS has already
+   hidden it by now; this stops it existing at all, so it can never be reached by Tab or
+   read out by a screen reader. */
+(function clearSplash(){
+  const el=document.getElementById('splash');
+  if(!el) return;
+  const kill=()=>{ if(el.parentNode) el.parentNode.removeChild(el); };
+  // let the slow dissolve finish on its own
+  const t=setTimeout(kill,3900);
+  // but skip it the instant anyone touches anything: a splash you cannot skip is an
+  // insult to somebody opening the same tool for the fortieth time
+  const skip=()=>{ clearTimeout(t); el.classList.add('go'); setTimeout(kill,470); };
+  ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>
+    addEventListener(ev,skip,{once:true,passive:true}));
+})();
 ['c-short','c-market','c-pershare','c-accounts','bankBlock','insBlock'].forEach(k=>{ const e=$(k); if(e) e.classList.add('folded'); });
 markRail();
 dirty=false; updSaveChip();
