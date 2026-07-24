@@ -1,16 +1,16 @@
-<!-- The Counter Desk — NSE Kenya share research tool. Single file. No backend. No account. -->
+<!-- NSE Counter research — Nairobi Securities Exchange share research. Single file. No backend. No account. -->
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Counter Desk — NSE Research</title>
-<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%23050b09'/><rect x='96' y='300' width='58' height='128' rx='6' fill='%231f7a5a'/><rect x='180' y='232' width='58' height='196' rx='6' fill='%233fb98a'/><rect x='264' y='150' width='58' height='278' rx='6' fill='%23e0a83f'/><rect x='348' y='196' width='58' height='232' rx='6' fill='%233fb98a'/><rect x='96' y='96' width='310' height='10' rx='5' fill='%23e8705e'/></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%23050b09'/><rect x='96' y='300' width='58' height='128' rx='6' fill='%231f7a5a'/><rect x='180' y='232' width='58' height='196' rx='6' fill='%233fb98a'/><rect x='264' y='150' width='58' height='278' rx='6' fill='%23e0a83f'/><rect x='348' y='196' width='58' height='232' rx='6' fill='%233fb98a'/><rect x='96' y='96' width='310' height='10' rx='5' fill='%23e8705e'/></svg>">
+<title>NSE Counter research</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='114' fill='%23060c0a'/><g stroke-linecap='round'><line x1='130' y1='264' x2='130' y2='410' stroke='%23e8544a' stroke-width='26'/><rect x='94' y='296' width='72' height='86' rx='12' fill='%23e8544a'/><line x1='256' y1='182' x2='256' y2='330' stroke='%232ec4a0' stroke-width='26'/><rect x='220' y='212' width='72' height='92' rx='12' fill='%232ec4a0'/><line x1='382' y1='92' x2='382' y2='252' stroke='%232ec4a0' stroke-width='26'/><rect x='346' y='120' width='72' height='106' rx='12' fill='%232ec4a0'/></g></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='114' fill='%23060c0a'/><g stroke-linecap='round'><line x1='130' y1='264' x2='130' y2='410' stroke='%23e8544a' stroke-width='26'/><rect x='94' y='296' width='72' height='86' rx='12' fill='%23e8544a'/><line x1='256' y1='182' x2='256' y2='330' stroke='%232ec4a0' stroke-width='26'/><rect x='220' y='212' width='72' height='92' rx='12' fill='%232ec4a0'/><line x1='382' y1='92' x2='382' y2='252' stroke='%232ec4a0' stroke-width='26'/><rect x='346' y='120' width='72' height='106' rx='12' fill='%232ec4a0'/></g></svg>">
 <meta name="theme-color" content="#050b09">
 <meta name="description" content="A research desk for Nairobi Securities Exchange counters. Works offline, no account, your data stays in your own file.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Counter Desk">
+<meta name="apple-mobile-web-app-title" content="NSE Counter">
 
 <style>
 :root{
@@ -237,6 +237,55 @@ tr.me:hover td{background:rgba(224,168,63,.16)}
 .tornaxis{display:flex;justify-content:space-between;margin:3px 0 0 160px;padding-right:44px;
   font-family:var(--f-mono);font-size:9px;color:var(--ink-3)}
 @media(max-width:640px){.tornlab{width:104px;font-size:11.5px}.tornaxis{margin-left:114px}}
+
+.fin.conflict{border-color:var(--brick)!important;background:rgba(232,112,94,.10)!important;
+  box-shadow:0 0 0 3px rgba(232,112,94,.18)}
+.fin.conflict:focus{box-shadow:0 0 0 3px rgba(232,112,94,.30)}
+@keyframes conflictpulse{0%{box-shadow:0 0 0 0 rgba(232,112,94,.45)}100%{box-shadow:0 0 0 12px rgba(232,112,94,0)}}
+.fin.conflict{animation:conflictpulse 1.1s ease-out 2}
+@media(prefers-reduced-motion:reduce){.fin.conflict{animation:none}}
+/* ---------- narrow screens ----------
+   Kenya is a phone-first market and this desk was laid out for a laptop. Two things break
+   on a 380px screen: the entry forms sit in two, three and four-column grids, and the
+   tables are four and five columns wide. Both force horizontal panning, which makes
+   editing a counter genuinely unpleasant.
+
+   Fix, in two parts. Forms collapse to a single column, so filling a counter is one
+   vertical scroll with every label above its own field. Tables stop being tables and
+   become stacked cards, each row a small block of label-and-value pairs. The labels are
+   taken from the table's own header at render time, so this works for every table on the
+   page including ones added later, with no per-table markup. */
+@media(max-width:620px){
+  .grid.g2,.grid.g3,.grid.g4{grid-template-columns:1fr!important}
+  .f{margin-bottom:2px}
+  .wrap{overflow-x:visible!important;max-height:none!important}
+
+  table.tbl thead,#peerTbl thead,#quickTbl thead,#medTbl thead,#bulkTbl thead{display:none}
+  table.tbl,#peerTbl,#quickTbl,#medTbl,#bulkTbl{display:block}
+  table.tbl tbody,#peerTbl tbody,#quickTbl tbody,#medTbl tbody,#bulkTbl tbody{display:block}
+  table.tbl tbody tr,#peerTbl tbody tr,#quickTbl tbody tr,#medTbl tbody tr,#bulkTbl tbody tr{
+    display:block;border:1px solid var(--rule);border-radius:var(--r);
+    background:var(--paper-2);padding:9px 11px;margin-bottom:8px}
+  table.tbl tbody td,#peerTbl tbody td,#quickTbl tbody td,#medTbl tbody td,#bulkTbl tbody td{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    border:0!important;padding:3px 0!important;text-align:left!important;width:auto!important}
+  table.tbl tbody td[data-l]::before,#peerTbl tbody td[data-l]::before,
+  #quickTbl tbody td[data-l]::before,#medTbl tbody td[data-l]::before,#bulkTbl tbody td[data-l]::before{
+    content:attr(data-l);color:var(--ink-3);font-size:11px;font-family:var(--f-mono);
+    text-transform:uppercase;letter-spacing:.06em;flex:none;padding-top:2px}
+  table.tbl tbody td:empty{display:none}
+  .tornlab{width:92px}
+  .tornaxis{margin-left:102px}
+  .cockpit{gap:0}
+  .cgate{padding:3px 9px}
+  .dash{padding:16px 12px 70px}
+  .panel{padding:14px 12px}
+  .dhead{gap:14px}
+}
+@media(max-width:420px){
+  .cgate .l{display:none}
+  .vswitch button{padding:6px 11px;font-size:12px}
+}
 /* ---------- keyboard and focus ----------
    Everything you can click, you must be able to reach with Tab and fire with Enter or
    Space, and you must be able to SEE where you are. :focus-visible keeps the ring for
@@ -457,7 +506,7 @@ nav.rail{display:none} nav.rail.on{display:block}
 <a href="#s-counter" class="skip">Skip to the desk</a>
 <header class="board">
   <div class="board-in">
-    <div class="brand">The Counter Desk<small>Nairobi Securities Exchange · research ledger</small></div>
+    <div class="brand">NSE Counter research<small>Nairobi Securities Exchange · research ledger</small></div>
     <div class="board-spacer"></div>
     <div class="chip" id="saveChip"><span class="dot"></span><b id="saveTxt">Unsaved</b></div>
     <div class="chip click" id="aiChip" onclick="document.getElementById('s-ai').scrollIntoView()"><span class="dot" id="aiDot"></span>AI <b id="aiTxt">off</b></div>
@@ -1287,6 +1336,8 @@ nav.rail{display:none} nav.rail.on{display:block}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="sr" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="srAlert" class="sr" role="alert" aria-live="assertive" aria-atomic="true"></div>
 
 <script>
 /* ============ THE BOARD ============ */
@@ -1912,6 +1963,7 @@ function drawFund(){
            ${r.warn.map(x=>`<div style="font-size:12px;color:var(--brick);margin-top:4px">&#9888; ${esc(x)}</div>`).join('')}</td></tr>`;
      }).join('')}</tbody></table>
      <p style="font-size:12px;color:var(--ink-3);margin-top:8px">Rows with a warning start unticked on purpose. Amber means it overwrites a figure you already had. Blanks, dashes and zeros in the table are treated as "not reported" and skipped, because a zero EPS is a missing number, not a fact.</p>`;
+  labelCells();
 }
 function fundApply(){
   const use=fundRows.filter(r=>r.use);
@@ -2061,6 +2113,7 @@ function drawScreen(){
       <div>This ranks <b>${filled} counters you have filled in</b>, not the market. Anything you have not entered cannot appear, so the top of this list may simply be the part of the board you happened to research first.
       Past growth is also not future growth: last year's number tells you what happened, not what happens next, and a single strong year after a weak one flatters the arithmetic.
       Treat this as a list of things to <b>go and read about</b>, never as a list of things to buy.</div></div>`;
+  labelCells();
 }
 
 /* ============ WHAT IS THE SCORE ACTUALLY RESTING ON? ============
@@ -2175,8 +2228,8 @@ function drawTornado(){
     if(!location.protocol.startsWith('http')) return;      // opened from disk: nothing to do
     const icon=document.querySelector('link[rel="icon"]').getAttribute('href');
     const mf={
-      name:'The Counter Desk — NSE Research',
-      short_name:'Counter Desk',
+      name:'NSE Counter research',
+      short_name:'NSE Counter',
       description:'Research NSE counters. Works offline, no account.',
       start_url:location.pathname,
       scope:'./',
@@ -2211,6 +2264,48 @@ async function doInstall(){
   INSTALL=null; drawInstall();
 }
 
+/* Give every body cell the name of its column, read from that table's own header row.
+   On a phone the stylesheet turns rows into cards and prints these as the labels, so a
+   five-column table becomes five readable label/value lines instead of a horizontal pan.
+   Done once, centrally, so any table added later is covered without extra markup. */
+/* Announce a state change to a screen reader. Visual users see a spinner or a colour;
+   this is the equivalent for everyone else. Repeated identical messages get a zero-width
+   suffix so the reader treats them as new rather than swallowing them. */
+let _sayLast='';
+function say(msg,urgent){
+  const box=$(urgent?'srAlert':'sr'); if(!box||!msg) return;
+  const txt = msg===_sayLast ? msg+'\u200b' : msg;
+  _sayLast=msg; box.textContent=txt;
+}
+let _labelPending=false;
+function labelSoon(){
+  if(_labelPending) return;
+  _labelPending=true;
+  (window.requestAnimationFrame||setTimeout)(()=>{ _labelPending=false; labelCells(); },0);
+}
+function watchTables(){
+  if(!window.MutationObserver) return;
+  new MutationObserver(muts=>{
+    for(const m of muts){
+      if(m.type!=='childList') continue;
+      const n=m.target;
+      if(n && n.closest && (n.closest('table') || (n.querySelector && n.querySelector('table')))) { labelSoon(); return; }
+    }
+  }).observe(document.body,{childList:true,subtree:true});
+}
+function labelCells(){
+  document.querySelectorAll('table').forEach(tb=>{
+    const heads=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    if(!heads.length) return;
+    tb.querySelectorAll('tbody tr').forEach(tr=>{
+      [...tr.children].forEach((td,i)=>{
+        const h=heads[i];
+        if(h) td.setAttribute('data-l',h); else td.removeAttribute('data-l');
+      });
+    });
+  });
+}
+
 /* ============ IS THIS FILE ANY GOOD? ============
    The file IS the account, so opening one replaces everything. "That file isn't one of
    ours" was the entire diagnosis, which tells you nothing you can act on: was it the wrong
@@ -2238,7 +2333,7 @@ function inspectFile(o){
     const looksLikeOurs = ['hold','log','evidence','hist','facts'].some(k=>k in o);
     fatal.push(looksLikeOurs
       ? 'The counters section is missing entirely. The file is one of ours but incomplete, which usually means the download was cut short. Try saving again from wherever this came from.'
-      : 'No counters section. This is valid JSON, but it is not a Counter Desk file — check you picked the right one.');
+      : 'No counters section. This is valid JSON, but it is not an NSE Counter research file — check you picked the right one.');
     return {fatal,repaired,notes,stats:null,db:null};
   }
   // counters: must be an object keyed by ticker
@@ -2613,7 +2708,7 @@ function reconcile(t){
   const c=d(t), out=[];
   const g=k=>n(c[k]);
   const rel=(a,b)=>Math.abs(a-b)/Math.max(Math.abs(b),1e-9);
-  const say=(hard,tag,txt,fix)=>out.push({hard,tag,txt,fix});
+  const say=(hard,tag,txt,fix,fields)=>out.push({hard,tag,txt,fix,fields});
 
   const eps=g('eps'), sh=g('shares'), ni=g('ni'), bvps=g('bvps'), eq=g('eq'),
         dps=g('dps'), price=g('price'), ta=g('ta'), debt=g('debt'), ca=g('ca'), cl=g('cl');
@@ -2622,13 +2717,13 @@ function reconcile(t){
     const implied=ni/sh, r=rel(eps,implied);
     if(r>0.12) say(true,'EPS',
       `EPS is entered as ${fmt(eps,2)}, but profit after tax ${fmt(ni,0)}m over ${fmt(sh,0)}m shares gives ${fmt(implied,2)}. Those cannot both be right. Usually it is the share count, or a figure entered in billions that belongs in millions.`,
-      {label:'Use '+fmt(implied,2)+' as EPS',k:'eps',v:Math.round(implied*10000)/10000});
+      {label:'Use '+fmt(implied,2)+' as EPS',k:'eps',v:Math.round(implied*10000)/10000},['eps','ni','shares']);
   }
   if(has(bvps)&&has(sh)&&has(eq)&&sh>0&&Math.abs(eq)>1){
     const implied=eq/sh, r=rel(bvps,implied);
     if(r>0.12) say(true,'Book value',
       `Book value per share says ${fmt(bvps,2)}, but equity ${fmt(eq,0)}m over ${fmt(sh,0)}m shares gives ${fmt(implied,2)}.`,
-      {label:'Use '+fmt(implied,2),k:'bvps',v:Math.round(implied*10000)/10000});
+      {label:'Use '+fmt(implied,2),k:'bvps',v:Math.round(implied*10000)/10000},['bvps','eq','shares']);
   }
   if(has(dps)&&has(eps)&&eps>0&&dps>eps*1.02)
     say(false,'Dividend',`The dividend of ${fmt(dps,2)} is larger than EPS of ${fmt(eps,2)} — a payout above 100%. It happens, out of reserves, but it cannot last. Check you have not mixed an interim with the full year.`);
@@ -2669,10 +2764,14 @@ function drawCheck(){
   const hard=list.filter(x=>x.hard).length;
   const pill=$('fp-check');
   if(pill){ pill.textContent=list.length+(hard?' · '+hard+' serious':''); pill.className='fillpill part'; }
-  $('checkOut').innerHTML=list.map(x=>`
-    <div class="chk ${x.hard?'':'soft'}"><b>${x.tag}</b><div>${x.txt}
-      ${x.fix?`<div class="fix"><button class="ghost" onclick="applyFix('${x.fix.k}',${x.fix.v})">${esc(x.fix.label)}</button></div>`:''}
-    </div></div>`).join('');
+  $('checkOut').innerHTML=list.map((x,i)=>{
+    const fields=(x.fields&&x.fields.length)?x.fields:(x.fix?[x.fix.k]:[]);
+    return `<div class="chk ${x.hard?'':'soft'}"><b>${x.tag}</b><div>${x.txt}
+      <div class="fix">
+        ${fields.length?`<button class="ghost" onclick="showConflict(${JSON.stringify(fields).replace(/"/g,'&quot;')})">Take me to ${fields.length===1?'the figure':'these figures'}</button>`:''}
+        ${x.fix?`<button class="ghost" onclick="applyFix('${x.fix.k}',${x.fix.v})">${esc(x.fix.label)}</button>`:''}
+      </div>
+    </div></div>`;}).join('');
 }
 
 /* ============ LIQUIDITY ============
@@ -3272,7 +3371,7 @@ function completeness(){
 }
 
 
-function drawAll(){ drawInstall(); drawSharesNote(); drawTornado(); drawScreen(); drawTiles(); drawPeers(); drawQuad(); drawCaliper(); drawCockpit(); drawDashHead(); drawRadar(); drawDashLiq(); drawDashHist(); drawBook(); syncDash(); drawMap(); drawHurdle(); drawHold(); drawConc(); drawLog(); drawOwnHead(); drawLiq(); drawHist(); drawCheckpoints(); drawFacts(); drawAssume(); drawCheck(); drawVerdict(); drawAdvice(); drawEv(); completeness(); drawMeta(); drawHeads(); drawTape(); drawAiState(); if(!$('quickBox').classList.contains('hide')) drawQuick(); markDirty(); }
+function drawAll(){ drawInstall(); drawSharesNote(); drawTornado(); drawScreen(); drawTiles(); drawPeers(); drawQuad(); drawCaliper(); drawCockpit(); drawDashHead(); drawRadar(); drawDashLiq(); drawDashHist(); drawBook(); syncDash(); drawMap(); drawHurdle(); drawHold(); drawConc(); drawLog(); drawOwnHead(); drawLiq(); drawHist(); drawCheckpoints(); drawFacts(); drawAssume(); drawCheck(); drawVerdict(); drawAdvice(); drawEv(); completeness(); drawMeta(); drawHeads(); drawTape(); drawAiState(); if(!$('quickBox').classList.contains('hide')) drawQuick(); labelCells(); markDirty(); }
 function drawHeads(){
   const t=CUR, r=ratios(t), v=verdict(t), b=band(v.score), cp=completePct();
   const bits=[];
@@ -3549,6 +3648,8 @@ function prepImage(file){
   });
 }
 function ocrStatus(boxId,html,cls){
+  try{ const plain=String(html).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+       if(plain) say(plain, cls==='bad'); }catch(e){}
   const el=$('ocr-'+boxId); if(!el) return;
   el.className='ocrbar'+(cls?' '+cls:'');
   el.innerHTML=html;
@@ -3880,6 +3981,7 @@ function drawBulk(){
     <td class="num">${r.vol==null?'—':(()=>{const tn=r.vol*r.p; return `${fmtKES(tn)} <span class="pill ${tn<100000?'r':tn<1e6?'y':'g'}">${tn<100000?'thin':tn<1e6?'light':'ok'}</span>`;})()}</td></tr>`;
   });
   $('bulkTbl').innerHTML=h+'</tbody>';
+  labelCells();
 }
 function bulkAll(v){ bulkRows.forEach(r=>r.use=v); drawBulk(); }
 function bulkApply(){
@@ -4124,6 +4226,21 @@ function restoreSnap(i){
   fillSectors(); onSector(); fillForm(); drawAll(); markDirty();
   toast(`Restored ${snap.counters} counters from ${new Date(snap.at).toLocaleDateString()}`);
 }
+/* Scroll to the fields that disagree and mark them, so a contradiction is something you
+   can act on rather than a paragraph to re-read. The mark clears the moment you edit,
+   because at that point you are already dealing with it. */
+function showConflict(keys){
+  const els=keys.map(k=>document.querySelector(`.fin[data-k="${k}"]`)).filter(Boolean);
+  if(!els.length) return;
+  document.querySelectorAll('.conflict').forEach(e=>e.classList.remove('conflict'));
+  els.forEach(e=>e.classList.add('conflict'));
+  openSection('s-numbers',false);
+  els[0].scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>{ try{ els[0].focus({preventScroll:true}); }catch(e){} },260);
+  say(`Showing ${els.length} field${els.length===1?'':'s'} that disagree: ${keys.map(k=>FLD[k]||k).join(', ')}`);
+}
+document.addEventListener('input',e=>{ if(e.target.classList&&e.target.classList.contains('conflict')) e.target.classList.remove('conflict'); },true);
+
 function drawCheckpoints(){
   const box=$('ckptOut'); if(!box) return;
   const a=histRead();
@@ -4139,6 +4256,7 @@ function drawCheckpoints(){
         <td><button class="ghost" style="padding:3px 10px;font-size:12px" onclick="restoreSnap(${i})">Put this back</button></td></tr>`;
     }).join('')}</tbody></table>
     <p class="calnote" style="text-align:left;margin-top:8px">Checkpoints live in this browser only, and a browser clean-out removes them. They are a safety net for a bad moment, not a backup &mdash; the file you save to disk is still the thing that lasts.</p>`;
+  labelCells();
 }
 let lsOK=false;
 try{ localStorage.setItem('__probe','1'); localStorage.removeItem('__probe'); lsOK=true; }catch(e){ lsOK=false; }
@@ -4148,7 +4266,7 @@ async function pickLiveFile(){
   if(!window.showSaveFilePicker) return toast('This browser can\'t autosave to disk. Save to a file by hand instead.');
   try{
     fh=await window.showSaveFilePicker({suggestedName:'nse-research.json',
-      types:[{description:'Counter Desk research',accept:{'application/json':['.json']}}]});
+      types:[{description:'NSE Counter research',accept:{'application/json':['.json']}}]});
     saveMode='disk'; await flush(true); toast('Autosaving to that file from now on');
   }catch(e){ /* user cancelled */ }
   updSaveChip();
@@ -4630,6 +4748,7 @@ function looksLikeEcho(o){
 }
 async function aiResearch(){
   const key=$('apiKey').value.trim();
+  say('Researching '+((meta(CUR)||[])[1]||CUR)+'. This takes a few seconds.');
   if(key.length<10){ toast('Link an AI account in section 10 first'); return document.getElementById('s-ai').scrollIntoView({behavior:'smooth'}); }
   const P=prov(), model=$('aiModel').value.trim()||P.model;
   if(!P.search){
@@ -4923,7 +5042,7 @@ function syncDash(){
 
 /* ============ MISC ============ *//* ============ MISC ============ */
 let tid;
-function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('up'); clearTimeout(tid); tid=setTimeout(()=>t.classList.remove('up'),2200); }
+function toast(m){ say(m); const t=$('toast'); t.textContent=m; t.classList.add('up'); clearTimeout(tid); tid=setTimeout(()=>t.classList.remove('up'),2200); }
 /* ---- the one-click grabber ----
    Runs on the source page, where same-origin rules don't apply. Reads the biggest
    table, writes it to the clipboard as tab-separated text, which is exactly the
@@ -4938,7 +5057,7 @@ const BMK_SRC = `(function(){
      return (c.innerText||c.textContent||'').trim().replace(/\\s+/g,' ');
    }).join('\\t');
  }).join('\\n');
- function done(){alert('Copied '+t.rows.length+' rows.\\n\\nPaste it into the Counter Desk.');}
+ function done(){alert('Copied '+t.rows.length+' rows.\\n\\nPaste it into NSE Counter research.');}
  if(navigator.clipboard&&navigator.clipboard.writeText){
    navigator.clipboard.writeText(out).then(done,fallback);
  } else fallback();
@@ -5048,6 +5167,7 @@ onSector();
 setRate(0); onProv(); stats();
 document.querySelectorAll('main section').forEach(x=>{ if(x.id!=='s-counter') x.classList.add('closed'); });
 setView('dash');
+watchTables(); labelCells();
 ['c-short','c-market','c-pershare','c-accounts','bankBlock','insBlock'].forEach(k=>{ const e=$(k); if(e) e.classList.add('folded'); });
 markRail();
 dirty=false; updSaveChip();
